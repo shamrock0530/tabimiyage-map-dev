@@ -4,7 +4,7 @@
 // 旅みやげMAP Ver.3.0
 // 旅行データはこの端末内に保存します。
 
-const STORAGE_KEY = "tabimiyage-map-v3-trips";
+const STORAGE_KEY = "tabimiyage-map-dev-trips";
 
 function loadTrips() {
   try {
@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ===== Ver.3.0 商品管理機能 =====
 
-const PRODUCT_KEY = "tabimiyage-map-v3-products";
+const PRODUCT_KEY = "tabimiyage-map-dev-products";
 
 function loadProducts() {
   try {
@@ -565,7 +565,7 @@ renderProducts = function () {
 // ===== Ver.3.0 商品写真管理 =====
 // 写真はIndexedDBに保存します。
 
-const PHOTO_DB_NAME = "tabimiyage-map-v3-photos";
+const PHOTO_DB_NAME = "tabimiyage-map-dev-photos";
 const PHOTO_STORE = "photos";
 
 function openPhotoDB() {
@@ -1101,7 +1101,7 @@ if (document.readyState === "loading") {
 
 // ===== Ver.3.0 おみやげ配布先管理 =====
 
-const RECIPIENT_KEY = "tabimiyage-map-v3-recipients";
+const RECIPIENT_KEY = "tabimiyage-map-dev-recipients";
 
 // 配布先データを読み込む
 function loadRecipients() {
@@ -1278,7 +1278,7 @@ if (document.readyState === "loading") {
 
 // ===== Ver.3.0 商品ごとの配布先・数量管理 =====
 
-const ALLOCATION_KEY = "tabimiyage-map-v3-allocations";
+const ALLOCATION_KEY = "tabimiyage-map-dev-allocations";
 
 function loadAllocations() {
   try {
