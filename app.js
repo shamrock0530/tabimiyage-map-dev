@@ -964,22 +964,44 @@ function dataURLToBlob(dataURL) {
 
 // JSONファイルを選択して内容を確認
 async function selectBackupFile() {
+    const oldLog = document.getElementById("restoreDebugLog");
+  if (oldLog) oldLog.remove();
+
+  const debugLog = document.createElement("pre");
+  debugLog.id = "restoreDebugLog";
+  debugLog.style.cssText =
+    "background:#fff3cd;color:#333;padding:12px;" +
+    "border:2px solid #d97706;border-radius:8px;" +
+    "white-space:pre-wrap;font-size:13px;";
+
+  document.querySelector("main").prepend(debugLog);
+
+  function debugStep(message) {
+    debugLog.textContent += message + "\n";
+  }
+
+  debugStep("【復元診断ログ】");
+  debugStep("① 復元ボタン押下：正常");
   const input = document.createElement("input");
   input.type = "file";
   input.accept = ".json,application/json";
 
   input.addEventListener("change", async () => {
+        debugStep("③ ファイル選択イベント検知：正常");
     const file = input.files?.[0];
     if (!file) return;
 
     try {
+            debugStep("④ JSONファイル読み込み開始");
       const backup = JSON.parse(await file.text());
+            debugStep("⑤ JSON読み込み・解析：正常");
 
       // バックアップデータの事前検証
       validateBackupBasic(backup);
       validateBackupTripsAndProducts(backup);
       validateBackupRecipientsAndAllocations(backup);
       validateBackupQuantities(backup);
+            debugStep("⑥ データ整合性検証：正常");
 
       // 写真データの事前変換
       const restoredPhotos = new Map();
@@ -1003,13 +1025,14 @@ async function selectBackupFile() {
           dataURLToBlob(dataURL)
         );
       }
-
+      debugStep("⑦ 写真データ変換：正常");
       // 復元前の確認メッセージ
       const message = await buildRestoreConfirmMessage(
         backup,
         restoredPhotos
       );
-
+      debugStep("⑧ 確認メッセージ生成：正常");
+      debugStep("⑨ 確認ダイアログ呼び出し開始");
       if (!confirm(message)) return;
 
       // 完全復元処理
@@ -1023,6 +1046,7 @@ async function selectBackupFile() {
       location.reload();
 
     } catch (error) {
+            debugStep("エラー発生：" + error.message);
       console.error("バックアップ復元エラー", error);
 
       alert(
@@ -1031,7 +1055,7 @@ async function selectBackupFile() {
       );
     }
   });
-
+  debugStep("② ファイル選択画面の呼び出し開始");
   input.click();
 }
 
