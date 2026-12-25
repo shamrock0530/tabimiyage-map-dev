@@ -982,9 +982,14 @@ async function selectBackupFile() {
 
   debugStep("【復元診断ログ】");
   debugStep("① 復元ボタン押下：正常");
-  const input = document.createElement("input");
-  input.type = "file";
-  input.accept = ".json,application/json";
+const oldInput = document.getElementById("restoreFileInput");
+if (oldInput) oldInput.remove();
+const input = document.createElement("input");
+input.id = "restoreFileInput";
+input.type = "file";
+input.accept = ".json,application/json";
+input.style.display = "none";
+document.body.appendChild(input);
 
   input.addEventListener("change", async () => {
         debugStep("③ ファイル選択イベント検知：正常");
