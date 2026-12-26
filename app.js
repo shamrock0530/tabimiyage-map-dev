@@ -2397,3 +2397,63 @@ document.addEventListener(
   "DOMContentLoaded",
   refreshAiTripOptions
 );
+
+
+
+// ========================================
+// STEP 15 旅行先入力方法の切り替え
+// ========================================
+
+function updateAiDestinationMode() {
+  const registeredMode =
+    document.getElementById("aiModeRegistered");
+
+  const registeredArea =
+    document.getElementById("aiRegisteredTripArea");
+
+  const manualArea =
+    document.getElementById("aiManualDestinationArea");
+
+  if (!registeredMode || !registeredArea || !manualArea) {
+    return;
+  }
+
+  registeredArea.style.display =
+    registeredMode.checked ? "block" : "none";
+
+  manualArea.style.display =
+    registeredMode.checked ? "none" : "block";
+}
+
+function initializeAiDestinationMode() {
+  const registeredMode =
+    document.getElementById("aiModeRegistered");
+
+  const manualMode =
+    document.getElementById("aiModeManual");
+
+  if (!registeredMode || !manualMode) {
+    return;
+  }
+
+  registeredMode.addEventListener(
+    "change",
+    updateAiDestinationMode
+  );
+
+  manualMode.addEventListener(
+    "change",
+    updateAiDestinationMode
+  );
+
+  if (trips.length === 0) {
+    manualMode.checked = true;
+  }
+
+  updateAiDestinationMode();
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initializeAiDestinationMode
+);
