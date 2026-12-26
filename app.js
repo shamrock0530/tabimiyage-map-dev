@@ -2181,8 +2181,9 @@ function addAiSouvenirSection() {
   }
 
   const section = document.createElement("section");
-  section.id = "aiSouvenirSection";
-  section.className = "card";
+section.id = "aiSouvenirSection";
+section.className = "card";
+section.style.marginTop = "20px";
 
   section.innerHTML = `
     <h2>✨ AIお土産紹介</h2>
