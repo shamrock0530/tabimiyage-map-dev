@@ -2752,3 +2752,54 @@ async function copyAiPrompt() {
   }
 
 }
+
+// ========================================
+// STEP 15 AI依頼文コピーボタンとの接続
+// ========================================
+
+function initializeAiCopyButton() {
+
+  const button =
+    document.getElementById("aiCopyButton");
+
+  const status =
+    document.getElementById("aiCopyStatus");
+
+  const promptText =
+    document.getElementById("aiPromptText");
+
+  const generateButton =
+    document.getElementById("aiGenerateButton");
+
+  if (!button || !status ||
+      !promptText || !generateButton) {
+    return;
+  }
+
+  button.addEventListener(
+    "click",
+    copyAiPrompt
+  );
+
+  promptText.addEventListener(
+    "input",
+    function () {
+      status.textContent = "";
+    }
+  );
+
+  generateButton.addEventListener(
+    "click",
+    function () {
+      status.textContent = "";
+    }
+  );
+
+  button.disabled = false;
+
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initializeAiCopyButton
+);
