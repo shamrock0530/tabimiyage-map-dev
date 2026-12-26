@@ -2193,13 +2193,59 @@ section.style.marginTop = "20px";
       お土産を探しましょう。
     </p>
 
-    <label for="aiDestination">旅行先</label>
+
+<h3>旅行先の指定方法</h3>
+
+<div style="margin-bottom:16px;">
+  <label style="display:block;margin-bottom:8px;">
     <input
-      id="aiDestination"
-      type="text"
-      placeholder="例：仙台、金沢、松山"
-      style="width:100%;box-sizing:border-box;"
+      type="radio"
+      name="aiDestinationMode"
+      id="aiModeRegistered"
+      value="registered"
+      checked
     >
+    登録済み旅行から選択
+  </label>
+
+  <label style="display:block;">
+    <input
+      type="radio"
+      name="aiDestinationMode"
+      id="aiModeManual"
+      value="manual"
+    >
+    旅行先を直接入力
+  </label>
+</div>
+
+<div id="aiRegisteredTripArea"
+  style="margin-bottom:16px;">
+
+  <label for="aiTripSelect">登録済み旅行</label>
+
+  <select
+    id="aiTripSelect"
+    style="width:100%;">
+    <option value="">旅行を選択してください</option>
+  </select>
+
+</div>
+
+<div id="aiManualDestinationArea"
+  style="margin-bottom:16px;">
+
+  <label for="aiDestination">旅行先</label>
+
+  <input
+    id="aiDestination"
+    type="text"
+    placeholder="例：仙台、金沢、松山"
+    style="width:100%;box-sizing:border-box;"
+  >
+
+</div>
+
 
     <h3>お土産の種類</h3>
 
