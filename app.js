@@ -2575,3 +2575,65 @@ function getAiSearchConditions() {
   };
 
 }
+
+// ========================================
+// STEP 15 AI依頼文の自動生成
+// ========================================
+
+function buildAiPrompt(conditions) {
+
+  const categoryText =
+    conditions.categories.length > 0
+      ? conditions.categories.join("、")
+      : "指定なし";
+
+  const budgetText =
+    conditions.budget === "指定なし"
+      ? "指定なし"
+      : "1商品あたり" +
+        Number(conditions.budget)
+          .toLocaleString("ja-JP") +
+        "円以内";
+
+  const lines = [
+    conditions.destination +
+      "のお土産を探しています。",
+    "",
+    "以下の条件に合う、旅先ならではの" +
+      "お土産を" + conditions.itemCount +
+      "品紹介してください。",
+    "",
+    "【旅行・検索条件】",
+    "・旅行先：" + conditions.destination
+  ];
+
+  if (conditions.travelDate) {
+    lines.push(
+      "・旅行日：" + conditions.travelDate
+    );
+  }
+
+  lines.push(
+    "・お土産の種類：" + categoryText,
+    "・予算：" + budgetText,
+    "",
+    "【紹介してほしい情報】",
+    "1. 商品名",
+    "2. 商品の特徴・おすすめ理由",
+    "3. 参考価格",
+    "4. 購入できる店舗名・所在地",
+    "5. Googleマップのリンク",
+    "6. 商品または店舗の公式サイトURL",
+    "7. 賞味期限・日持ち（食品の場合）",
+    "",
+    "最新の情報をウェブで調べてください。",
+    "選択した条件に合う商品を優先し、",
+    "旅行日が指定されている場合は、",
+    "その時期の販売状況も考慮してください。",
+    "確認できない情報は推測せず、",
+    "その旨を記載してください。"
+  );
+
+  return lines.join("\n");
+
+}
