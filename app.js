@@ -2349,3 +2349,51 @@ document.addEventListener(
   "DOMContentLoaded",
   addAiSouvenirSection
 );
+
+
+
+// ========================================
+// STEP 15 登録済み旅行の読み込み
+// ========================================
+
+function refreshAiTripOptions() {
+  const select = document.getElementById("aiTripSelect");
+
+  if (!select) {
+    return;
+  }
+
+  const previousValue = select.value;
+
+  select.replaceChildren();
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "旅行を選択してください";
+  select.appendChild(placeholder);
+
+  for (const trip of trips) {
+    const option = document.createElement("option");
+
+    option.value = String(trip.id);
+
+    option.textContent = trip.date
+      ? `${trip.name}（${trip.date}）`
+      : trip.name;
+
+    select.appendChild(option);
+  }
+
+  if (trips.some(
+    trip => String(trip.id) === previousValue
+  )) {
+    select.value = previousValue;
+  } else {
+    select.value = "";
+  }
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  refreshAiTripOptions
+);
