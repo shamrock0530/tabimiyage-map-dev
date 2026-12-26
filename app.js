@@ -2510,3 +2510,68 @@ renderTrips = function (...args) {
 
   return result;
 };
+
+// ========================================
+// STEP 15 AI検索条件の取得
+// ========================================
+
+function getAiSearchConditions() {
+
+  const registeredMode =
+    document.getElementById("aiModeRegistered");
+
+  let destination = "";
+  let travelDate = "";
+
+  if (registeredMode.checked) {
+
+    const tripId =
+      document.getElementById("aiTripSelect").value;
+
+    const trip = trips.find(
+      item => String(item.id) === tripId
+    );
+
+    if (!trip) {
+      alert("旅行を選択してください。");
+      return null;
+    }
+
+    destination = trip.name.trim();
+    travelDate = trip.date || "";
+
+  } else {
+
+    destination =
+      document.getElementById("aiDestination")
+        .value.trim();
+
+  }
+
+  if (!destination) {
+    alert("旅行先を入力してください。");
+    return null;
+  }
+
+  const categories = Array.from(
+    document.querySelectorAll(
+      "#aiCategories input[type='checkbox']:checked"
+    )
+  ).map(item => item.value);
+
+  const budget =
+    document.getElementById("aiBudget").value;
+
+  const itemCount = Number(
+    document.getElementById("aiItemCount").value
+  );
+
+  return {
+    destination,
+    travelDate,
+    categories,
+    budget,
+    itemCount
+  };
+
+}
