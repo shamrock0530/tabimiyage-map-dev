@@ -2695,3 +2695,60 @@ document.addEventListener(
   "DOMContentLoaded",
   initializeAiPromptGenerator
 );
+
+// ========================================
+// STEP 15 AI依頼文のコピー処理
+// ========================================
+
+async function copyAiPrompt() {
+
+  const promptText =
+    document.getElementById("aiPromptText");
+
+  const status =
+    document.getElementById("aiCopyStatus");
+
+  if (!promptText || !status) {
+    return;
+  }
+
+  const text = promptText.value;
+
+  status.textContent = "";
+
+  if (!text.trim()) {
+
+    status.style.color = "#b91c1c";
+    status.textContent =
+      "コピーする依頼文がありません。";
+
+    return;
+
+  }
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+
+    status.style.color = "#176b57";
+    status.textContent =
+      "✓ 依頼文をコピーしました。";
+
+  } catch (error) {
+
+    console.error("AI依頼文コピーエラー", error);
+
+    promptText.focus();
+    promptText.select();
+    promptText.setSelectionRange(
+      0, promptText.value.length
+    );
+
+    status.style.color = "#b91c1c";
+    status.textContent =
+      "自動コピーができませんでした。" +
+      "依頼文を手動でコピーしてください。";
+
+  }
+
+}
