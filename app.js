@@ -2168,3 +2168,137 @@ async function buildRestoreConfirmMessage(
 
   return message;
 }
+
+
+
+// ========================================
+// STEP 15 AIお土産紹介機能
+// ========================================
+
+function addAiSouvenirSection() {
+  if (document.getElementById("aiSouvenirSection")) {
+    return;
+  }
+
+  const section = document.createElement("section");
+  section.id = "aiSouvenirSection";
+  section.className = "card";
+
+  section.innerHTML = `
+    <h2>✨ AIお土産紹介</h2>
+
+    <p>
+      AIを活用して、旅先ならではの
+      お土産を探しましょう。
+    </p>
+
+    <label for="aiDestination">旅行先</label>
+    <input
+      id="aiDestination"
+      type="text"
+      placeholder="例：仙台、金沢、松山"
+      style="width:100%;box-sizing:border-box;"
+    >
+
+    <h3>お土産の種類</h3>
+
+    <div id="aiCategories"
+      style="display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;margin-bottom:16px;">
+
+      <label>
+        <input type="checkbox"
+          value="地元の名物・銘菓" checked>
+        地元の名物・銘菓
+      </label>
+
+      <label>
+        <input type="checkbox"
+          value="地元限定のお土産" checked>
+        地元限定のお土産
+      </label>
+
+      <label>
+        <input type="checkbox"
+          value="地域の特産品">
+        地域の特産品
+      </label>
+
+      <label>
+        <input type="checkbox"
+          value="職場向け・個包装">
+        職場向け・個包装
+      </label>
+
+      <label>
+        <input type="checkbox"
+          value="家族向け">
+        家族向け
+      </label>
+
+      <label>
+        <input type="checkbox"
+          value="日持ちする商品">
+        日持ちする商品
+      </label>
+
+      <label>
+        <input type="checkbox"
+          value="地酒・日本酒">
+        地酒・日本酒
+      </label>
+
+      <label>
+        <input type="checkbox"
+          value="工芸品">
+        工芸品
+      </label>
+
+    </div>
+
+    <label for="aiBudget">
+      予算（1商品あたり）
+    </label>
+
+    <select id="aiBudget"
+      style="width:100%;margin-bottom:16px;">
+      <option value="指定なし">指定なし</option>
+      <option value="1000">1,000円以内</option>
+      <option value="3000">3,000円以内</option>
+      <option value="5000">5,000円以内</option>
+    </select>
+
+    <label for="aiItemCount">紹介商品数</label>
+
+    <select id="aiItemCount"
+      style="width:100%;margin-bottom:16px;">
+      <option value="5">5品</option>
+      <option value="10" selected>10品</option>
+      <option value="20">20品</option>
+    </select>
+
+    <button
+      id="aiGenerateButton"
+      type="button"
+      disabled
+      style="width:100%;">
+      ✨ AIへの依頼文を作成
+    </button>
+
+    <p style="font-size:12px;color:#666;">
+      AI連携機能は現在開発中です。
+    </p>
+  `;
+
+  const main = document.querySelector("main");
+
+  if (main) {
+    main.appendChild(section);
+  }
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  addAiSouvenirSection
+);
