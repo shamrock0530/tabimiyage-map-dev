@@ -2637,3 +2637,47 @@ function buildAiPrompt(conditions) {
   return lines.join("\n");
 
 }
+
+// ========================================
+// STEP 15 AI依頼文作成ボタンとの接続
+// ========================================
+
+function initializeAiPromptGenerator() {
+
+  const button =
+    document.getElementById("aiGenerateButton");
+
+  const promptArea =
+    document.getElementById("aiPromptArea");
+
+  const promptText =
+    document.getElementById("aiPromptText");
+
+  if (!button || !promptArea || !promptText) {
+    return;
+  }
+
+  button.addEventListener("click", function () {
+
+    const conditions = getAiSearchConditions();
+
+    if (!conditions) {
+      return;
+    }
+
+    const prompt = buildAiPrompt(conditions);
+
+    promptText.value = prompt;
+
+    promptArea.style.display = "block";
+
+  });
+
+  button.disabled = false;
+
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initializeAiPromptGenerator
+);
