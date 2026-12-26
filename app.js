@@ -2457,3 +2457,30 @@ document.addEventListener(
   "DOMContentLoaded",
   initializeAiDestinationMode
 );
+
+
+
+// ========================================
+// STEP 15 旅行一覧との自動連動
+// ========================================
+
+const originalRenderTripsForAi = renderTrips;
+
+renderTrips = function (...args) {
+  const result =
+    originalRenderTripsForAi.apply(this, args);
+
+  refreshAiTripOptions();
+
+  if (trips.length === 0) {
+    const manualMode =
+      document.getElementById("aiModeManual");
+
+    if (manualMode) {
+      manualMode.checked = true;
+      updateAiDestinationMode();
+    }
+  }
+
+  return result;
+};
