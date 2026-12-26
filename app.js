@@ -2333,6 +2333,32 @@ section.style.marginTop = "20px";
       ✨ AIへの依頼文を作成
     </button>
 
+    <div id="aiPromptArea"
+      style="display:none;margin-top:16px;">
+
+      <label for="aiPromptText">
+        生成されたAIへの依頼文
+      </label>
+
+      <textarea
+        id="aiPromptText"
+        rows="14"
+        style="width:100%;
+        box-sizing:border-box;
+        padding:10px;
+        margin-top:8px;
+        font-size:14px;
+        resize:vertical;"
+        placeholder="ここにAIへの依頼文が表示されます。">
+      </textarea>
+
+      <p style="font-size:12px;color:#666;">
+        生成された依頼文は自由に編集できます。
+      </p>
+
+    </div>
+
+
     <p style="font-size:12px;color:#666;">
       AI連携機能は現在開発中です。
     </p>
