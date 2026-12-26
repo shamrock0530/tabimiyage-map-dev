@@ -2356,6 +2356,20 @@ section.style.marginTop = "20px";
         生成された依頼文は自由に編集できます。
       </p>
 
+      <button
+        id="aiCopyButton"
+        type="button"
+        style="width:100%;margin-top:8px;"
+        disabled>
+        📋 依頼文をコピー
+      </button>
+
+      <p id="aiCopyStatus"
+        role="status"
+        style="font-size:12px;color:#666;margin-top:8px;">
+      </p>
+
+
     </div>
 
 
