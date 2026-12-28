@@ -2828,3 +2828,32 @@ function openChatGPT() {
     "noopener,noreferrer"
   );
 }
+
+
+// ========================================
+// STEP 15 ChatGPT起動ボタンとの接続
+// ========================================
+
+function initializeAiOpenChatGPTButton() {
+
+  const button = document.getElementById(
+    "aiOpenChatGPTButton"
+  );
+
+  if (!button) {
+    return;
+  }
+
+  button.addEventListener(
+    "click",
+    openChatGPT
+  );
+
+  button.disabled = false;
+
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initializeAiOpenChatGPTButton
+);
