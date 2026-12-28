@@ -2369,6 +2369,18 @@ section.style.marginTop = "20px";
         style="font-size:12px;color:#666;margin-top:8px;">
       </p>
 
+<button
+  id="aiOpenChatGPTButton"
+  type="button"
+  style="width:100%;margin-top:12px;"
+  disabled>
+  🤖 ChatGPTを開く
+</button>
+
+<p style="font-size:12px;color:#666;margin-top:8px;">
+  コピーした依頼文をChatGPTに貼り付けて送信してください。
+</p>
+
 
     </div>
 
