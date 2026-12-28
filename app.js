@@ -2815,3 +2815,16 @@ document.addEventListener(
   "DOMContentLoaded",
   initializeAiCopyButton
 );
+
+
+// ========================================
+// STEP 15 ChatGPT起動処理
+// ========================================
+
+function openChatGPT() {
+  window.open(
+    "https://chatgpt.com/",
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
